@@ -180,9 +180,6 @@ button {
   .canvas-frame {
     width: 100%;
   }
-  .tabs {
-    position: static;
-  }
 }
 
 // ── 탭 ──
@@ -206,6 +203,12 @@ button {
   top: calc(#{$mobile-canvas} + 12px);
   z-index: 2;
   scrollbar-width: none;
+
+  // 데스크톱은 2단이라 고정할 필요가 없다. 기본 규칙 안에 둬야 sticky를 확실히 덮어쓴다.
+  @media (min-width: 900px) {
+    position: static;
+    flex-wrap: wrap; // 패널 폭이 좁아도 모든 탭(배경 포함)이 보이게
+  }
   &::-webkit-scrollbar {
     display: none;
   }
