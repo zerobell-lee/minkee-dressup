@@ -3,6 +3,7 @@ import { BEHIND_BODY, LAYER_ORDER, findItem } from "../data/parts"
 import { bodyImage, layerImage } from "../data/layerImages"
 import subPartSvgs from "../data/subPartSvgs"
 import { colorOf } from "../hooks/useDressup"
+import OverlayLayer from "./OverlayLayer"
 
 const backgroundStyle = background => {
   if (background.type === "color") return { backgroundColor: background.value }
@@ -24,18 +25,36 @@ const ItemLayers = ({ category, pointingIndex, colors }) => {
   )
 }
 
-const Canvas = forwardRef(function Canvas({ equipped, colors, background }, ref) {
+// interactive: 메인 캔버스만 true. 프리셋 미리보기는 같은 컴포넌트를 보기 전용으로 쓴다.
+const Canvas = forwardRef(function Canvas(
+  { equipped, colors, background, overlays, interactive = false, selectedId, onSelectOverlay, onChangeOverlay, onRemoveOverlay },
+  ref
+) {
   const renderCategory = category =>
-    equipped[category].map(index => (
+    (equipped[category] || []).map(index => (
       <ItemLayers key={`${category}-${index}`} category={category} pointingIndex={index} colors={colors} />
     ))
 
   return (
     <div className="canvas-frame">
-      <div className="canvas" ref={ref} style={backgroundStyle(background)} data-testid={ref ? "canvas" : undefined}>
+      <div
+        className="canvas"
+        ref={ref}
+        style={backgroundStyle(background)}
+        data-testid={ref ? "canvas" : undefined}
+        onPointerDown={interactive ? () => onSelectOverlay(null) : undefined}
+      >
         {BEHIND_BODY.map(renderCategory)}
         <img className="layer" src={bodyImage} alt="민킈" draggable={false} />
         {LAYER_ORDER.filter(c => !BEHIND_BODY.includes(c)).map(renderCategory)}
+        <OverlayLayer
+          overlays={overlays}
+          selectedId={selectedId}
+          interactive={interactive}
+          onSelect={onSelectOverlay}
+          onChange={onChangeOverlay}
+          onRemove={onRemoveOverlay}
+        />
       </div>
     </div>
   )

@@ -1,8 +1,8 @@
 import { useCallback, useState } from "react"
-import parts from "../data/parts"
+import parts, { WEARABLE_CATEGORIES } from "../data/parts"
+import { migrateLegacyStickers, sanitizeOverlays } from "../data/overlays"
 
-const emptyEquipped = () =>
-  Object.fromEntries(Object.keys(parts).map(category => [category, []]))
+const emptyEquipped = () => Object.fromEntries(WEARABLE_CATEGORIES.map(category => [category, []]))
 
 export const NO_BACKGROUND = { type: "none", value: null }
 
@@ -20,14 +20,19 @@ export const sanitizeSnapshot = snapshot => {
   const bg = snapshot?.background
   const background =
     bg && (bg.type === "color" || bg.type === "image") && typeof bg.value === "string" ? bg : NO_BACKGROUND
-  return { equipped, colors, background }
+  const overlays = Array.isArray(snapshot?.overlays)
+    ? sanitizeOverlays(snapshot.overlays)
+    : migrateLegacyStickers(snapshot?.equipped)
+  return { equipped, colors, background, overlays }
 }
 
-// 장착 상태(카테고리별 pointingIndex 배열, 장착한 순서 = 쌓이는 순서), 부위별 색, 배경을 관리한다.
+// 장착 상태(카테고리별 pointingIndex 배열, 장착한 순서 = 쌓이는 순서), 부위별 색, 배경,
+// 오버레이(스티커·글자, 배열 순서 = 쌓이는 순서)를 관리한다.
 export default function useDressup() {
   const [equipped, setEquipped] = useState(emptyEquipped)
   const [colors, setColors] = useState({})
   const [background, setBackground] = useState(NO_BACKGROUND)
+  const [overlays, setOverlays] = useState([])
 
   const toggleItem = useCallback((category, pointingIndex) => {
     setEquipped(prev => {
@@ -47,20 +52,55 @@ export default function useDressup() {
     setColors(prev => ({ ...prev, [subPartId]: color }))
   }, [])
 
+  const addOverlay = useCallback(overlay => setOverlays(prev => [...prev, overlay]), [])
+
+  const updateOverlay = useCallback((id, patch) => {
+    setOverlays(prev => prev.map(o => (o.id === id ? { ...o, ...patch } : o)))
+  }, [])
+
+  const removeOverlay = useCallback(id => setOverlays(prev => prev.filter(o => o.id !== id)), [])
+
+  // "front" = 맨 위로, "back" = 오버레이 중 맨 아래로
+  const reorderOverlay = useCallback((id, where) => {
+    setOverlays(prev => {
+      const target = prev.find(o => o.id === id)
+      if (!target) return prev
+      const rest = prev.filter(o => o.id !== id)
+      return where === "front" ? [...rest, target] : [target, ...rest]
+    })
+  }, [])
+
   const loadSnapshot = useCallback(snapshot => {
     const clean = sanitizeSnapshot(snapshot)
     setEquipped(clean.equipped)
     setColors(clean.colors)
     setBackground(clean.background)
+    setOverlays(clean.overlays)
   }, [])
 
   const resetAll = useCallback(() => {
     setEquipped(emptyEquipped())
     setColors({})
     setBackground(NO_BACKGROUND)
+    setOverlays([])
   }, [])
 
-  return { equipped, colors, background, toggleItem, clearCategory, setColor, setBackground, loadSnapshot, resetAll }
+  return {
+    equipped,
+    colors,
+    background,
+    overlays,
+    toggleItem,
+    clearCategory,
+    setColor,
+    setBackground,
+    addOverlay,
+    updateOverlay,
+    removeOverlay,
+    reorderOverlay,
+    loadSnapshot,
+    resetAll,
+  }
 }
 
 // 사용자가 고르지 않았다면 팔레트 첫 색이 기본값이다.

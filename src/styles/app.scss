@@ -596,3 +596,140 @@ button {
   line-height: 1;
   cursor: pointer;
 }
+
+// ── 스티커·글자 오버레이 ──
+.canvas {
+  container-type: inline-size; // 글자 크기 cqw 기준
+}
+
+.overlay {
+  position: absolute;
+  touch-action: none;
+  user-select: none;
+
+  &.is-interactive {
+    cursor: grab;
+    &:active {
+      cursor: grabbing;
+    }
+  }
+
+  &.is-selected {
+    outline: 2px dashed $accent;
+    outline-offset: 4px;
+  }
+}
+
+.overlay-flip,
+.sticker-image {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.sticker-image {
+  overflow: hidden;
+
+  img {
+    position: absolute;
+    max-width: none;
+    height: auto;
+    pointer-events: none;
+  }
+}
+
+.overlay-text-body {
+  display: block;
+  padding: 0.1em 0.25em;
+  // 저장 이미지에 웹폰트를 넣지 않으므로(skipFonts) 기기 기본 한글 글꼴로 맞춘다
+  font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  white-space: pre;
+}
+
+.overlay-btn {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: $accent;
+  color: #fff;
+  font-size: 15px;
+  line-height: 1;
+  box-shadow: 0 2px 6px rgba($ink, 0.3);
+  touch-action: none;
+  cursor: pointer;
+}
+
+.overlay-remove {
+  top: -18px;
+  left: -18px;
+  background: $hot;
+  font-size: 18px;
+}
+
+.overlay-handle {
+  right: -18px;
+  bottom: -18px;
+  cursor: nwse-resize;
+}
+
+// ── 말풍선 탭 ──
+.sticker-panel {
+  display: grid;
+  gap: 16px;
+}
+
+.editor-title {
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.selection-editor {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border: 2px solid $accent-soft;
+  border-radius: 12px;
+
+  .editor-title {
+    margin: 0;
+    color: $accent;
+  }
+}
+
+.text-area {
+  min-height: 64px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  resize: vertical;
+}
+
+.editor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.btn-danger {
+  color: $hot;
+  border-color: rgba($hot, 0.4);
+}
+
+.sticker-thumb {
+  display: grid;
+  place-items: center;
+}
+
+.sticker-thumb-inner {
+  position: relative;
+  display: block;
+  width: 86%;
+}

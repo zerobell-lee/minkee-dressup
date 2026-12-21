@@ -975,22 +975,26 @@ const balloonItems = [
     {
         id: "balloon1",
         text: "말풍선1",
-        pointingIndex: 1
+        pointingIndex: 1,
+        crop: [6, 12, 415, 326]
     },
     {
         id: "balloon2",
         text: "말풍선2",
-        pointingIndex: 2
+        pointingIndex: 2,
+        crop: [39, 0, 692, 340]
     },
     {
         id: "balloon3",
         text: "말풍선3",
-        pointingIndex: 3
+        pointingIndex: 3,
+        crop: [9, 9, 446, 342]
     },
     {
         id: "balloon4",
         text: "말풍선4",
-        pointingIndex: 4
+        pointingIndex: 4,
+        crop: [25, 0, 623, 341]
     }
 ]
 
@@ -1021,14 +1025,25 @@ const parts = {
     },
     balloon: {
         label: "말풍선",
+        // 입는 옷이 아니라 캔버스 맨 위에 자유롭게 붙이는 스티커. crop = PNG 안의 실제 그림 영역 [x, y, w, h]
+        kind: "sticker",
         items: balloonItems
     }
 }
 
 export default parts
+
+// 원본 파츠 PNG 한 변의 크기(px). 모든 파츠가 이 정사각형 좌표계를 공유한다.
+export const CANVAS_SIZE = 731
+
+// 입는 카테고리와 스티커 카테고리
+export const WEARABLE_CATEGORIES = Object.keys(parts).filter(key => parts[key].kind !== "sticker")
+export const STICKER_CATEGORIES = Object.keys(parts).filter(key => parts[key].kind === "sticker")
+
 // 캔버스에 쌓는 순서. accessoriesB(날개 등)만 몸 뒤에 깔리고 나머지는 몸 위에 이 순서대로 올라간다.
+// 스티커·글자는 이 모든 레이어 위에 따로 올라간다(overlays).
 export const BEHIND_BODY = ["accessoriesB"]
-export const LAYER_ORDER = ["accessoriesB", "makeup", "hairs", "clothes", "weapons", "accessoriesA", "balloon"]
+export const LAYER_ORDER = ["accessoriesB", "makeup", "hairs", "clothes", "weapons", "accessoriesA"]
 
 export const findItem = (category, pointingIndex) =>
     parts[category].items.find(item => item.pointingIndex === pointingIndex)

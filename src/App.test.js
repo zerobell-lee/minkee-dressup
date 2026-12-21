@@ -69,3 +69,49 @@ describe("프리셋", () => {
     expect(screen.getAllByRole("button", { pressed: true })).toHaveLength(1)
   })
 })
+
+describe("말풍선 스티커와 글자", () => {
+  beforeEach(() => localStorage.clear())
+  const overlaysOnCanvas = () => screen.getByTestId("canvas").querySelectorAll("[data-overlay-id]")
+
+  test("말풍선을 누를 때마다 스티커가 하나씩 붙고, 삭제할 수 있다", () => {
+    render(<App />)
+    fireEvent.click(screen.getByRole("tab", { name: /말풍선/ }))
+    fireEvent.click(screen.getByRole("button", { name: "말풍선1 붙이기" }))
+    fireEvent.click(screen.getByRole("button", { name: "말풍선1 붙이기" }))
+    expect(overlaysOnCanvas()).toHaveLength(2)
+    expect(screen.getByText("선택한 말풍선")).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole("button", { name: "좌우 뒤집기" }))
+    fireEvent.click(screen.getAllByRole("button", { name: "삭제" })[0])
+    expect(overlaysOnCanvas()).toHaveLength(1)
+  })
+
+  test("글자를 넣고 내용을 고칠 수 있다", () => {
+    render(<App />)
+    fireEvent.click(screen.getByRole("tab", { name: /말풍선/ }))
+    fireEvent.change(screen.getByLabelText("넣을 글자"), { target: { value: "안녕" } })
+    fireEvent.click(screen.getByRole("button", { name: "글자 추가" }))
+    const canvas = screen.getByTestId("canvas")
+    expect(canvas).toHaveTextContent("안녕")
+
+    fireEvent.change(screen.getByLabelText("글자 내용"), { target: { value: "잘 가" } })
+    expect(canvas).toHaveTextContent("잘 가")
+  })
+
+  test("스티커·글자도 프리셋에 저장되고, 옛 프리셋의 말풍선은 스티커로 바뀐다", () => {
+    localStorage.setItem(
+      "minkee.presets.v1",
+      JSON.stringify([{ id: "1", name: "옛 말풍선", equipped: { balloon: [2] } }])
+    )
+    render(<App />)
+    fireEvent.click(screen.getByRole("tab", { name: /프리셋/ }))
+    fireEvent.click(screen.getByRole("button", { name: "옛 말풍선 불러오기" }))
+    expect(overlaysOnCanvas()).toHaveLength(1)
+
+    fireEvent.click(screen.getByRole("button", { name: "지금 모습 저장" }))
+    const saved = JSON.parse(localStorage.getItem("minkee.presets.v1"))[0]
+    expect(saved.overlays).toHaveLength(1)
+    expect(saved.overlays[0]).toMatchObject({ type: "sticker", category: "balloon", index: 2 })
+  })
+})
