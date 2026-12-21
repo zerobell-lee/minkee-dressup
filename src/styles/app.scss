@@ -494,3 +494,105 @@ button {
     transition: none !important;
   }
 }
+
+// ── 프리셋 ──
+.preset-panel {
+  display: grid;
+  gap: 12px;
+  padding: 4px;
+}
+
+.preset-form {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.text-input {
+  flex: 1 1 180px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid $line;
+  border-radius: 999px;
+  background: $bg;
+  font: inherit;
+  color: $ink;
+
+  &:focus {
+    outline: none;
+    border-color: $accent;
+    background: $surface;
+  }
+}
+
+.btn-accent {
+  background: $accent;
+  border-color: $accent;
+  color: #fff;
+}
+
+.preset-empty {
+  margin: 8px 0;
+}
+
+.preset-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 10px;
+}
+
+.preset-card {
+  position: relative;
+}
+
+.preset-load {
+  width: 100%;
+  padding: 6px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: $bg;
+  cursor: pointer;
+
+  &:hover {
+    border-color: $accent;
+  }
+}
+
+.preset-thumb {
+  display: block;
+
+  .canvas-frame {
+    width: 100%;
+    border-radius: 8px;
+    box-shadow: none;
+    background-size: 12px 12px;
+  }
+}
+
+.preset-name {
+  display: block;
+  margin-top: 4px;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.preset-delete {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba($ink, 0.6);
+  color: #fff;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}

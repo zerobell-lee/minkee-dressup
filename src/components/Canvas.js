@@ -32,7 +32,7 @@ const Canvas = forwardRef(function Canvas({ equipped, colors, background }, ref)
 
   return (
     <div className="canvas-frame">
-      <div className="canvas" ref={ref} style={backgroundStyle(background)} data-testid="canvas">
+      <div className="canvas" ref={ref} style={backgroundStyle(background)} data-testid={ref ? "canvas" : undefined}>
         {BEHIND_BODY.map(renderCategory)}
         <img className="layer" src={bodyImage} alt="민킈" draggable={false} />
         {LAYER_ORDER.filter(c => !BEHIND_BODY.includes(c)).map(renderCategory)}

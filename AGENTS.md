@@ -19,11 +19,12 @@ Create React App(react-scripts 5) + Sass, Netlify에서 `npm run build` → `bui
 ```
 src/
   App.js                 화면 조립, 탭 상태, 이미지 캡처(html-to-image)
-  hooks/useDressup.js    장착 상태·부위별 색·배경 상태
+  hooks/useDressup.js    장착 상태·부위별 색·배경 상태, 프리셋 검증(sanitizeSnapshot)
+  hooks/usePresets.js    프리셋 목록을 localStorage(minkee.presets.v1)에 저장
   data/parts.js          카테고리·아이템 정의, 레이어 순서(LAYER_ORDER, BEHIND_BODY)
   data/layerImages.js    (카테고리, 번호) → PNG 경로
   data/subPartSvgs.js    색칠 가능한 SVG 컴포넌트 맵
-  components/            Canvas, ItemGrid, ColorPanel, BackgroundPanel, ResultModal
+  components/            Canvas, ItemGrid, ColorPanel, BackgroundPanel, PresetPanel, ResultModal
   styles/app.scss        전체 스타일(디자인 토큰은 파일 맨 위 변수)
   assets/img/{category}/ 파츠 이미지
 ```
@@ -36,6 +37,12 @@ src/
 - 색칠 가능한 아이템: 색이 칠해지는 SVG(`{category}{n}-1.svg`, `-2.svg`…)를 먼저 깔고 외곽선 PNG를 그 위에 올린다. SVG는 `fill`로 색을 받는다.
 - 캡처는 `.canvas` 요소만 찍는다. 체크무늬는 바깥 `.canvas-frame`에 있어 저장 이미지에는 안 들어간다.
 - iOS 사파리 대응으로 `toPng`를 3번 호출해 마지막 결과를 쓴다. 이유 없이 줄이지 말 것.
+
+## 프리셋
+
+- 형식: `{ id, name, savedAt, equipped: { 카테고리: [pointingIndex...] }, colors: { subPartId: "#hex" }, background }`.
+- 이 브라우저에만 저장된다. 사진 배경은 data URL이라 용량 한도(보통 5MB)에 걸릴 수 있고, 실패하면 화면에 안내한다.
+- 불러올 때와 목록 미리보기에서 `sanitizeSnapshot`으로 현재 parts.js에 없는 아이템을 버린다. **기존 아이템의 `pointingIndex`나 subPart `id`를 바꾸면 이미 저장된 프리셋이 다른 옷을 입게 되므로 바꾸지 말고 새 번호를 붙일 것.** 형식을 바꿔야 하면 저장 키 버전을 올린다.
 
 ## 새 파츠 추가 방법
 

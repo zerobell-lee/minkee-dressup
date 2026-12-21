@@ -2,18 +2,26 @@ import { useCallback, useRef, useState } from "react"
 import * as htmlToImage from "html-to-image"
 import parts from "./data/parts"
 import useDressup from "./hooks/useDressup"
+import usePresets from "./hooks/usePresets"
 import Canvas from "./components/Canvas"
 import ItemGrid from "./components/ItemGrid"
 import ColorPanel from "./components/ColorPanel"
 import BackgroundPanel from "./components/BackgroundPanel"
 import ResultModal from "./components/ResultModal"
+import PresetPanel from "./components/PresetPanel"
 
 const BACKGROUND_TAB = "background"
-const TABS = [...Object.keys(parts).map(key => ({ key, label: parts[key].label })), { key: BACKGROUND_TAB, label: "배경" }]
+const PRESET_TAB = "presets"
+const TABS = [
+  ...Object.keys(parts).map(key => ({ key, label: parts[key].label })),
+  { key: BACKGROUND_TAB, label: "배경" },
+  { key: PRESET_TAB, label: "프리셋" },
+]
 
 function App() {
   const canvasRef = useRef(null)
-  const { equipped, colors, background, toggleItem, clearCategory, setColor, setBackground, resetAll } = useDressup()
+  const { equipped, colors, background, toggleItem, clearCategory, setColor, setBackground, loadSnapshot, resetAll } = useDressup()
+  const { presets, savePreset, deletePreset } = usePresets()
   const [activeTab, setActiveTab] = useState(TABS[0].key)
   const [result, setResult] = useState(null) // null | { image, error }
 
@@ -32,7 +40,7 @@ function App() {
   const closeResult = useCallback(() => setResult(null), [])
 
   const equippedCount = Object.values(equipped).reduce((n, list) => n + list.length, 0)
-  const isPartsTab = activeTab !== BACKGROUND_TAB
+  const isPartsTab = Boolean(parts[activeTab])
 
   return (
     <div className="app">
@@ -51,7 +59,7 @@ function App() {
         <div className="controls">
           <nav className="tabs" role="tablist" aria-label="파츠 종류">
             {TABS.map(tab => {
-              const count = tab.key === BACKGROUND_TAB ? 0 : equipped[tab.key].length
+              const count = parts[tab.key] ? equipped[tab.key].length : tab.key === PRESET_TAB ? presets.length : 0
               return (
                 <button
                   key={tab.key}
@@ -59,7 +67,11 @@ function App() {
                   role="tab"
                   aria-selected={activeTab === tab.key}
                   className={`tab${activeTab === tab.key ? " is-active" : ""}`}
-                  onClick={() => setActiveTab(tab.key)}
+                  onClick={e => {
+                    setActiveTab(tab.key)
+                    // 모바일 가로 스크롤 탭 줄에서 고른 탭이 화면 밖에 남지 않게
+                    e.currentTarget.scrollIntoView?.({ block: "nearest", inline: "nearest" })
+                  }}
                 >
                   {tab.label}
                   {count > 0 && <span className="tab-count">{count}</span>}
@@ -88,8 +100,15 @@ function App() {
                   onToggle={index => toggleItem(activeTab, index)}
                 />
               </>
-            ) : (
+            ) : activeTab === BACKGROUND_TAB ? (
               <BackgroundPanel background={background} onChange={setBackground} />
+            ) : (
+              <PresetPanel
+                presets={presets}
+                onSave={name => savePreset(name, { equipped, colors, background })}
+                onLoad={loadSnapshot}
+                onDelete={deletePreset}
+              />
             )}
           </div>
         </div>
