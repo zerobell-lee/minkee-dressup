@@ -975,82 +975,75 @@ const balloonItems = [
     {
         id: "balloon1",
         text: "말풍선1",
-        pointingIndex: 1
+        pointingIndex: 1,
+        crop: [6, 12, 415, 326]
     },
     {
         id: "balloon2",
         text: "말풍선2",
-        pointingIndex: 2
+        pointingIndex: 2,
+        crop: [39, 0, 692, 340]
     },
     {
         id: "balloon3",
         text: "말풍선3",
-        pointingIndex: 3
+        pointingIndex: 3,
+        crop: [9, 9, 446, 342]
     },
     {
         id: "balloon4",
         text: "말풍선4",
-        pointingIndex: 4
+        pointingIndex: 4,
+        crop: [25, 0, 623, 341]
     }
 ]
 
 const parts = {
     hairs: {
         label: "머가리",
-        items: hairItems,
-        tabStyle: {
-            backgroundColor: "#c5d0eb",
-            color: "#343434"
-        }
+        items: hairItems
     },
     makeup: {
         label: "메이크업",
-        items: makeupItems,
-        tabStyle: {
-            backgroundColor: "#d0e1f5",
-            color: "#343434"
-        }
+        items: makeupItems
     },
     clothes: {
         label: "옷",
-        items: clotheItems,
-        tabStyle: {
-            backgroundColor: "#e8fffd",
-            color: "#343434"
-        }
+        items: clotheItems
     },
     weapons: {
         label: "무기",
-        items: weaponItems,
-        tabStyle: {
-            backgroundColor: "#fffcf7",
-            color: "#343434"
-        }
+        items: weaponItems
     },
     accessoriesA: {
         label: "악세사리A",
-        items: accessoryAitems,
-        tabStyle: {
-            backgroundColor: "#ffece3",
-            color: "#343434"
-        }
+        items: accessoryAitems
     },
     accessoriesB: {
         label: "악세사리B",
-        items: accessoryBitems,
-        tabStyle: {
-            backgroundColor: "#f5cbcb",
-            color: "#343434"
-        }
+        items: accessoryBitems
     },
     balloon: {
         label: "말풍선",
-        items: balloonItems,
-        tabStyle: {
-            backgroundColor: "#f075ab",
-            color: "#343434"
-        }
+        // 입는 옷이 아니라 캔버스 맨 위에 자유롭게 붙이는 스티커. crop = PNG 안의 실제 그림 영역 [x, y, w, h]
+        kind: "sticker",
+        items: balloonItems
     }
 }
 
 export default parts
+
+// 원본 파츠 PNG 한 변의 크기(px). 모든 파츠가 이 정사각형 좌표계를 공유한다.
+export const CANVAS_SIZE = 731
+
+// 입는 카테고리와 스티커 카테고리
+export const WEARABLE_CATEGORIES = Object.keys(parts).filter(key => parts[key].kind !== "sticker")
+export const STICKER_CATEGORIES = Object.keys(parts).filter(key => parts[key].kind === "sticker")
+
+// 캔버스에 쌓는 순서. accessoriesB(날개 등)만 몸 뒤에 깔리고 나머지는 몸 위에 이 순서대로 올라간다.
+// 스티커·글자는 이 모든 레이어 위에 따로 올라간다(overlays).
+export const BEHIND_BODY = ["accessoriesB"]
+export const LAYER_ORDER = ["accessoriesB", "makeup", "hairs", "clothes", "weapons", "accessoriesA"]
+
+export const findItem = (category, pointingIndex) =>
+    parts[category].items.find(item => item.pointingIndex === pointingIndex)

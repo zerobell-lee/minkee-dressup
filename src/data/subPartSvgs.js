@@ -21,29 +21,30 @@ import { ReactComponent as Thorn1 } from '../assets/img/accessoriesA/accessories
 import { ReactComponent as Mask1 } from '../assets/img/accessoriesA/accessoriesA16-1.svg'
 import { ReactComponent as DevilWing1 } from '../assets/img/accessoriesB/accessoriesB4-1.svg'
 
-const subParts = {
-    defaultTwintail: (color) => <DefaultHair fill={color} className='svgParts' />,
-    heihachiHair: (color) => <HeihachiHair fill={color} className='svgParts' />,
-    bobHair: (color) => <BobHair fill={color} className='svgParts' />,
-    shortcutHair: (color) => <ShorcutHair fill={color} className='svgParts' />,
-    curledBobHair: (color) => <CurledBobHair fill={color} className='svgParts' />,
-    seeThroughBang: (color) => <SeeThroughBangHair fill={color} className='svgParts' />,
-    longHairA: (color) => <LongHairA fill={color} className='svgParts' />,
-    longHairB: (color) => <LongHairB fill={color} className='svgParts' />,
-    lip: (color) => <Lip fill={color} className='svgParts' />,
-    circleLens: (color) => <CircleLens fill={color} className='svgParts' />,
-    dress: (color) => <Dress fill={color} className='svgParts' />,
-    baseballJumper1: (color) => <BaseballJumper1 fill={color} className='svgParts' />,
-    baseballJumper2: (color) => <BaseballJumper2 fill={color} className='svgParts' />,
-    shirt1: (color) => <Shirt1 fill={color} className='svgParts' />,
-    ribbon1: (color) => <Ribbon1 fill={color} className='svgParts' />,
-    offShoulder1: (color) => <Offshoulder1 fill={color} className='svgParts' />,
-    necktie1: (color) => <Necktie1 fill={color} className='svgParts' />,
-    blazer1: (color) => <Blazer1 fill={color} className='svgParts' />,
-    angelwing1: (color) => <AngelWing1 fill={color} className='svgParts' />,
-    thorn1: (color) => <Thorn1 fill={color} className='svgParts' />,
-    mask1: (color) => <Mask1 fill={color} className='svgParts' />,
-    devilwing1: (color) => <DevilWing1 fill={color} className='svgParts' />,
+// parts.js의 subParts[].targetSvg 값 → 색칠 가능한 SVG 컴포넌트
+const subPartSvgs = {
+    defaultTwintail: DefaultHair,
+    heihachiHair: HeihachiHair,
+    bobHair: BobHair,
+    shortcutHair: ShorcutHair,
+    curledBobHair: CurledBobHair,
+    seeThroughBang: SeeThroughBangHair,
+    longHairA: LongHairA,
+    longHairB: LongHairB,
+    lip: Lip,
+    circleLens: CircleLens,
+    dress: Dress,
+    baseballJumper1: BaseballJumper1,
+    baseballJumper2: BaseballJumper2,
+    shirt1: Shirt1,
+    ribbon1: Ribbon1,
+    offShoulder1: Offshoulder1,
+    necktie1: Necktie1,
+    blazer1: Blazer1,
+    angelwing1: AngelWing1,
+    thorn1: Thorn1,
+    mask1: Mask1,
+    devilwing1: DevilWing1,
   }
 
-export default subParts
+export default subPartSvgs
