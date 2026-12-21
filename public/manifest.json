@@ -1,5 +1,5 @@
 {
-  "short_name": "Minkee Maker",
+  "short_name": "민킈 만들기",
   "name": "민킈 만들기 - 나만의 민킈를 만들어봐요!!",
   "icons": [
     {
@@ -20,6 +20,6 @@
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#ffffff"
+  "theme_color": "#f5f2fa",
+  "background_color": "#f5f2fa"
 }

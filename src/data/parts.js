@@ -997,60 +997,38 @@ const balloonItems = [
 const parts = {
     hairs: {
         label: "머가리",
-        items: hairItems,
-        tabStyle: {
-            backgroundColor: "#c5d0eb",
-            color: "#343434"
-        }
+        items: hairItems
     },
     makeup: {
         label: "메이크업",
-        items: makeupItems,
-        tabStyle: {
-            backgroundColor: "#d0e1f5",
-            color: "#343434"
-        }
+        items: makeupItems
     },
     clothes: {
         label: "옷",
-        items: clotheItems,
-        tabStyle: {
-            backgroundColor: "#e8fffd",
-            color: "#343434"
-        }
+        items: clotheItems
     },
     weapons: {
         label: "무기",
-        items: weaponItems,
-        tabStyle: {
-            backgroundColor: "#fffcf7",
-            color: "#343434"
-        }
+        items: weaponItems
     },
     accessoriesA: {
         label: "악세사리A",
-        items: accessoryAitems,
-        tabStyle: {
-            backgroundColor: "#ffece3",
-            color: "#343434"
-        }
+        items: accessoryAitems
     },
     accessoriesB: {
         label: "악세사리B",
-        items: accessoryBitems,
-        tabStyle: {
-            backgroundColor: "#f5cbcb",
-            color: "#343434"
-        }
+        items: accessoryBitems
     },
     balloon: {
         label: "말풍선",
-        items: balloonItems,
-        tabStyle: {
-            backgroundColor: "#f075ab",
-            color: "#343434"
-        }
+        items: balloonItems
     }
 }
 
 export default parts
+// 캔버스에 쌓는 순서. accessoriesB(날개 등)만 몸 뒤에 깔리고 나머지는 몸 위에 이 순서대로 올라간다.
+export const BEHIND_BODY = ["accessoriesB"]
+export const LAYER_ORDER = ["accessoriesB", "makeup", "hairs", "clothes", "weapons", "accessoriesA", "balloon"]
+
+export const findItem = (category, pointingIndex) =>
+    parts[category].items.find(item => item.pointingIndex === pointingIndex)
